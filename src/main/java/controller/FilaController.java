@@ -12,8 +12,9 @@ public class FilaController implements Observer {
         this.filaVirtual.attach(this);
     }
 
-    public void handleIngresar(Usuario usuario) {
-        if (usuario != null) {
+    public void handleIngresar(String id) {
+    	if (id != null && !id.isBlank()) {
+            Usuario usuario = new Usuario(id.trim());
             filaVirtual.ingresarUsuario(usuario);
         }
     }
