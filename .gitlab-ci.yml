@@ -1,0 +1,26 @@
+image: gradle:jdk21
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  MAVEN_REPO_URL: "https://gitlab.com/api/v4/projects/<ID_DE_KYU_CORE>/packages/maven"
+  CI_DEPLOY_USER: "gitlab-ci-token"
+  CI_DEPLOY_PASSWORD: "$CI_JOB_TOKEN"
+
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .gradle/caches/
+    - .gradle/wrapper/
+
+stages:
+  - build
+
+build:
+  stage: build
+  script:
+    - gradle build
+  artifacts:
+    paths:
+      - build/reports/tests/test/
+  only:
+    - main

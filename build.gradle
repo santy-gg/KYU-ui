@@ -11,11 +11,23 @@ plugins {
 }
 
 repositories {
-    // Use Maven Central for resolving dependencies.
     mavenCentral()
+    mavenLocal() // Recomendado para trabajar localmente en Eclipse sin subir a GitLab cada vez
+    maven {
+        url = "https://gitlab.com/api/v4/projects/86328087/packages/maven"
+        credentials(HttpHeaderCredentials) {
+            name = 'Job-Token'
+            value = System.getenv("CI_JOB_TOKEN")
+        }
+        authentication {
+            header(HttpHeaderAuthentication)
+        }
+    }
 }
 
 dependencies {
+    // La dependencia publicada por kyu-core:
+    implementation 'com.ungs.kyu:kyu-core:1.0.0'
     // Use JUnit Jupiter for testing.
     testImplementation libs.junit.jupiter
 
