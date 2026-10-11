@@ -21,6 +21,7 @@ build:
     - gradle build --refresh-dependencies
   artifacts:
     paths:
+      - build/libs/*.jar
       - build/reports/tests/test/
   only:
     - main
