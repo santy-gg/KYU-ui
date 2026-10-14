@@ -3,25 +3,37 @@ import model.KyuFactory;
 import controller.KyuController;
 import view.KyuView;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
 public class Main {
 
     public static void main(String[] args) {
-        KyuFactory factory = new KyuFactory();
-        KYU kyu = factory.create("config.properties");
+    	try {
+            KyuFactory factory = new KyuFactory();
+            KYU kyu = factory.create("config.properties");
 
-        kyu.registrarRecurso("R1");
-        kyu.registrarRecurso("R2");
-        kyu.registrarRecurso("R3");
+            Path rutaRecursos = Path.of("recursos.txt");
+            if (Files.exists(rutaRecursos)) {
+                List<String> lineas = Files.readAllLines(rutaRecursos);
+                for (String linea : lineas) {
+                    String idRecurso = linea.trim();
+                    if (!idRecurso.isEmpty()) {
+                        kyu.registrarRecurso(idRecurso);
+                    }
+                }
+            }
 
-        kyu.agregarTurno("T1");
-        kyu.agregarTurno("T2");
-        kyu.agregarTurno("T3");
+            KyuController controlador = new KyuController(kyu);
+            KyuView vista = new KyuView(kyu, controlador);
+            controlador.setVista(vista);
 
-        KyuController controlador = new KyuController(kyu);
-        KyuView vista = new KyuView(kyu, controlador);
-        controlador.setVista(vista);
+            vista.display();
+            controlador.update();
 
-        vista.display();
-        controlador.update();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

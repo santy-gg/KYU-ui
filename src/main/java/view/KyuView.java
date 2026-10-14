@@ -29,6 +29,7 @@ public class KyuView extends JFrame implements Observer {
         this.kyu = kyu;
         this.controlador = controlador;
         this.kyu.attach(this);
+        this.kyu.getCoordinador().attach(this);
 
         armarVentana();
         configurarEventos();

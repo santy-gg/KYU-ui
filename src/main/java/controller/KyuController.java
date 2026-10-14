@@ -17,6 +17,7 @@ public class KyuController implements Observer {
     public KyuController(KYU kyu) {
         this.kyu = kyu;
         this.kyu.attach(this);
+        this.kyu.getCoordinador().attach(this);
     }
 
     public void setVista(KyuView vista) {
@@ -33,7 +34,6 @@ public class KyuController implements Observer {
 
     public void liberarRecurso(Recurso recurso) {
         kyu.getCoordinador().liberar(recurso);
-        kyu.notifyObservers();
     }
 
     public int getSiguienteNumeroTurno() {
