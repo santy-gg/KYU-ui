@@ -19,6 +19,8 @@ build:
   stage: build
   script:
     - gradle build --refresh-dependencies
+    - cp config.properties build/libs/
+    - cp recursos.txt build/libs/
   artifacts:
     paths:
       - build/libs/*.jar
