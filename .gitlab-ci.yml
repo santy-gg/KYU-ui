@@ -18,9 +18,11 @@ stages:
 build:
   stage: build
   script:
-    - gradle build
+    - gradle build --refresh-dependencies
   artifacts:
     paths:
+      - build/libs/*.jar
+      - build/distributions/*.zip
       - build/reports/tests/test/
   only:
     - main
