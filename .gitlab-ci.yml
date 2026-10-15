@@ -17,16 +17,22 @@ stages:
 
 build:
   stage: build
+  needs:
+    - project: 'micaelabenitez/kyu-extensibilidad'
+      job: 'build'
+      ref: 'main'
+      artifacts: true
   script:
     - gradle build --refresh-dependencies
     # Copiamos ambos archivos a la carpeta donde Gradle generó el .jar:
     - cp config.properties build/libs/
     - cp recursos.txt build/libs/
-    - mkdir -p build/libs/plugins
-    - 'curl -sL --header "JOB-TOKEN: $CI_JOB_TOKEN" "https://gitlab.com/api/v4/projects/87537502/packages/maven/com/ungs/kyu/kyu-it0/1.0.0/kyu-it0-1.0.0.jar" -o build/libs/plugins/temp.jar'
+    - cp -r plugins build/libs/
+    #- mkdir -p build/libs/plugins
+   # - 'curl -sL --header "JOB-TOKEN: $CI_JOB_TOKEN" "https://gitlab.com/api/v4/projects/87537502/packages/maven/com/ungs/kyu/kyu-it0/1.0.0/kyu-it0-1.0.0.jar" -o build/libs/plugins/temp.jar'
     # Extraes los archivos .class dentro de la carpeta plugins:
-    - unzip -j build/libs/plugins/temp.jar "*.class" -d build/libs/plugins/
-    - rm build/libs/plugins/temp.jar
+   # - unzip -j build/libs/plugins/temp.jar "*.class" -d build/libs/plugins/
+   # - rm build/libs/plugins/temp.jar
   artifacts:
     paths:
       - build/libs/
