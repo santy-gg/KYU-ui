@@ -22,6 +22,8 @@ build:
     # Copiamos ambos archivos a la carpeta donde Gradle generó el .jar:
     - cp config.properties build/libs/
     - cp recursos.txt build/libs/
+    - mkdir -p build/libs/plugins
+    - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" "https://gitlab.com/api/v4/projects/87537502/packages/maven/com/ungs/kyu/kyu-extensibilidad/1.0.0/kyu-extensibilidad-1.0.0.jar" -o build/libs/plugins/kyu-extensibilidad.jar'
   artifacts:
     paths:
       - build/libs/
