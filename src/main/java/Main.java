@@ -1,3 +1,4 @@
+import model.CoordinadorDespacho;
 import model.KYU;
 import model.KyuFactory;
 import controller.KyuController;
@@ -11,8 +12,9 @@ public class Main {
 
     public static void main(String[] args) {
     	try {
+    		CoordinadorDespacho coordinador = new CoordinadorDespacho();
             KyuFactory factory = new KyuFactory();
-            KYU kyu = factory.create("config.properties");
+            KYU kyu = factory.create("config.properties", coordinador);
 
             Path rutaRecursos = Path.of("recursos.txt");
             if (Files.exists(rutaRecursos)) {
