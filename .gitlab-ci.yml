@@ -19,14 +19,12 @@ build:
   stage: build
   script:
     - gradle build --refresh-dependencies
-    # Copiamos ambos archivos a la carpeta donde Gradle generó el .jar:
     - cp config.properties build/libs/
     - cp recursos.txt build/libs/
+    - cp estrategia.txt build/libs/
     - mkdir -p build/libs/plugins
     - 'curl -sL "https://gitlab.com/micaelabenitez/kyu-extensibilidad/-/jobs/artifacts/main/download?job=build" -o artifacts.zip'
-    # 2. Descomprime la carpeta plugins/ con los .class directamente dentro de build/libs/:
     - unzip -o artifacts.zip -d build/libs/
-    # 3. Borra el zip temporal:
     - rm -f artifacts.zip
   artifacts:
     paths:
