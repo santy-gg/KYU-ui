@@ -17,7 +17,6 @@ public class KyuView extends JFrame implements Observer {
     private final KYU kyu;
     private final KyuController controlador;
 
-    // Componentes gráficos
     private DefaultListModel<String> modeloListaTurnos;
     private JList<String> listaTurnos;
     private JTextField campoNuevoTurno;
@@ -36,19 +35,25 @@ public class KyuView extends JFrame implements Observer {
     }
 
     private void armarVentana() {
-        setTitle("KYU - Sistema de Fila Virtual");
+        setTitle("KYU - Fila Virtual");
         setSize(750, 480);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
+        java.net.URL urlLogo = getClass().getResource("/logo-kyu.png");
+        if (urlLogo != null) {
+            ImageIcon icono = new ImageIcon(urlLogo);
+            setIconImage(icono.getImage());
+        }
 
-        // 1. Panel de Fila Virtual
+        // Panel de Fila
         JPanel panelFila = new JPanel(new BorderLayout(5, 5));
-        panelFila.setBorder(new TitledBorder("Fila Virtual (Turnos en Espera)"));
+        panelFila.setBorder(new TitledBorder("Turnos en Espera"));
         panelFila.setPreferredSize(new Dimension(300, 400));
 
         modeloListaTurnos = new DefaultListModel<>();
         listaTurnos = new JList<>(modeloListaTurnos);
+        configurarRendererListaTurnos();
         panelFila.add(new JScrollPane(listaTurnos), BorderLayout.CENTER);
 
         JPanel panelCrearTurno = new JPanel(new BorderLayout(5, 5));
@@ -58,7 +63,7 @@ public class KyuView extends JFrame implements Observer {
         panelCrearTurno.add(botonAgregarTurno, BorderLayout.EAST);
         panelFila.add(panelCrearTurno, BorderLayout.SOUTH);
 
-        // 2. Panel de Recursos
+        // Panel de Recursos
         JPanel panelDerecho = new JPanel(new BorderLayout(5, 5));
         panelDerecho.setBorder(new TitledBorder("Recursos de Atención"));
 
@@ -66,7 +71,7 @@ public class KyuView extends JFrame implements Observer {
         panelRecursos.setLayout(new BoxLayout(panelRecursos, BoxLayout.Y_AXIS));
         panelDerecho.add(new JScrollPane(panelRecursos), BorderLayout.CENTER);
 
-        // 3. Panel de Acciones (Despacho)
+        // Panel de Despacho
         JPanel panelAcciones = new JPanel(new FlowLayout(FlowLayout.CENTER));
         botonDespachar = new JButton("Despachar Turno");
         botonDespachar.setFont(new Font("Arial", Font.BOLD, 14));
@@ -89,6 +94,31 @@ public class KyuView extends JFrame implements Observer {
             campoNuevoTurno.setText("");
         });
     }
+    
+    private void configurarRendererListaTurnos() {
+        java.net.URL urlUser = getClass().getResource("/user.png");
+        ImageIcon iconoUsuario = null;
+        if (urlUser != null) {
+            ImageIcon iconoOriginal = new ImageIcon(urlUser);
+            Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(16, 16, Image.SCALE_SMOOTH);
+            iconoUsuario = new ImageIcon(imagenEscalada);
+        }
+
+        final ImageIcon iconoFinal = iconoUsuario;
+
+        listaTurnos.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                          boolean isSelected, boolean cellHasFocus) {
+                JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (iconoFinal != null) {
+                    label.setIcon(iconoFinal);
+                    label.setIconTextGap(8);
+                }
+                return label;
+            }
+        });
+    }
 
     public void setDespachoHabilitado(boolean habilitado) {
         botonDespachar.setEnabled(habilitado);
@@ -104,14 +134,12 @@ public class KyuView extends JFrame implements Observer {
     @Override
     public void update() {
         SwingUtilities.invokeLater(() -> {
-            // Consulta de turnos al modelo (getData)
             List<Turno> turnos = kyu.getTurnosEnEspera();
             modeloListaTurnos.clear();
             for (Turno turno : turnos) {
                 modeloListaTurnos.addElement("Turno: " + turno.getId());
             }
 
-            // Consulta de recursos y asignaciones (getData)
             List<Recurso> recursos = kyu.getCoordinador().getRecursos();
             Map<Recurso, Turno> asignaciones = kyu.getCoordinador().getAsignaciones();
 
