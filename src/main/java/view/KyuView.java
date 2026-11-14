@@ -2,7 +2,6 @@ package view;
 
 import model.KYU;
 import model.Recurso;
-import model.Turno;
 import model.Observer;
 import controller.KyuController;
 
@@ -134,14 +133,14 @@ public class KyuView extends JFrame implements Observer {
     @Override
     public void update() {
         SwingUtilities.invokeLater(() -> {
-            List<Turno> turnos = kyu.getTurnosEnEspera();
+            List<String> turnos = kyu.getTurnosEnEspera();
             modeloListaTurnos.clear();
-            for (Turno turno : turnos) {
-                modeloListaTurnos.addElement("Turno: " + turno.getId());
+            for (String idTurno : turnos) {
+                modeloListaTurnos.addElement("Turno: " + idTurno);
             }
 
             List<Recurso> recursos = kyu.getCoordinador().getRecursos();
-            Map<Recurso, Turno> asignaciones = kyu.getCoordinador().getAsignaciones();
+            Map<Recurso, String> asignaciones = kyu.getCoordinador().getAsignaciones();
 
             panelRecursos.removeAll();
             for (Recurso recurso : recursos) {
@@ -154,8 +153,8 @@ public class KyuView extends JFrame implements Observer {
                     etiquetaEstado.setForeground(new Color(0, 130, 0));
                     botonLiberar.setEnabled(false);
                 } else {
-                    Turno turnoAsignado = asignaciones.get(recurso);
-                    String idTurno = (turnoAsignado != null) ? turnoAsignado.getId() : "N/D";
+                    String turnoAsignado = asignaciones.get(recurso);
+                    String idTurno = (turnoAsignado != null) ? turnoAsignado : "N/D";
                     etiquetaEstado = new JLabel("[" + recurso.getId() + "] Atendiendo a: " + idTurno);
                     etiquetaEstado.setForeground(Color.RED);
                     botonLiberar.setEnabled(true);
