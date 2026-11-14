@@ -24,6 +24,12 @@ public class Main {
 
         } catch (Exception e) {
             e.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(
+                null,
+                "No se pudo iniciar KYU:\n" + e.getMessage(),
+                "Error al iniciar KYU",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 }
